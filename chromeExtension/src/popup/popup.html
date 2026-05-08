@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deepfake Image Detector</title>
+    <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+    <main class="panel">
+        <header>
+            <h1>Deepfake Image Detector</h1>
+            <p>On-device scoring for images in your browser.</p>
+        </header>
+
+        <section class="setting">
+            <label class="toggle">
+                <input type="checkbox" id="autoScan" />
+                <span class="toggle-track"></span>
+                <span>Auto-scan images</span>
+            </label>
+        </section>
+
+        <section class="setting">
+            <label class="toggle">
+                <input type="checkbox" id="showBadges" />
+                <span class="toggle-track"></span>
+                <span>Show on-image badges</span>
+            </label>
+        </section>
+
+        <section class="setting">
+            <label>
+                <span>Min image size</span>
+                <input type="number" id="minImageSize" min="64" max="1024" />
+            </label>
+        </section>
+
+        <footer>
+            <button id="scanPage" type="button">Scan page</button>
+            <button id="openOptions">Advanced settings</button>
+            <div id="status" class="status"></div>
+        </footer>
+    </main>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>

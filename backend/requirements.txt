@@ -1,0 +1,8 @@
+fastapi
+kaggle
+numpy
+pillow
+python-multipart
+torch
+torchvision
+uvicorn

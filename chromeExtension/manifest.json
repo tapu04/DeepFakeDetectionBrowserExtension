@@ -1,0 +1,50 @@
+{
+    "manifest_version": 3,
+    "name": "Deepfake Image Detector",
+    "version": "0.1.0",
+    "description": "Analyze images on web pages for potential deepfakes.",
+    "action": {
+        "default_popup": "src/popup/popup.html",
+        "default_title": "Deepfake Image Detector",
+        "default_icon": "assets/icon.svg"
+    },
+    "background": {
+        "service_worker": "src/background/service_worker.js",
+        "type": "module"
+    },
+    "permissions": [
+        "contextMenus",
+        "storage",
+        "activeTab",
+        "scripting"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "src/content/content.js"
+            ],
+            "css": [
+                "src/content/overlay.css"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "options_page": "src/options/options.html",
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "models/*",
+                "assets/*"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ]
+}
